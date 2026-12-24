@@ -28,6 +28,8 @@
 //     printed source is printed as in the source. The sound does not change. The program
 //     knows such parts from the comment that jianpu2abc.py writes ("... is written 2
 //     octave(s) lower than the source prints it."). Use --octave for any other part.
+//   - The key of a part that begins in a key of its own, after its name ("定音鼓 1=C"). abc2svg
+//     prints one key for the whole score, and the digits of such a part would be misread.
 //
 // Known limit: where the source moves "1" down an octave at a change of key ("1=G,"), the copy
 // prints the notes after it an octave lower than the source (鲜花舞, 龙腾虎跃, and 高胡 in 打盅盘).
@@ -45,12 +47,25 @@
   const FIFTHS = { C: 0, G: 1, D: 2, A: 3, E: 4, B: 5, F: -1 };
   const MODES = { maj: 0, ion: 0, mix: -1, dor: -2, m: -3, min: -3, aeo: -3, phr: -4, loc: -5, lyd: 1 };
 
-  // The key note of a K: field, as steps above C, or null if the field names no key (K:clef=...).
-  function tonic(field) {
+  const ONE = ['Cb', 'Gb', 'Db', 'Ab', 'Eb', 'Bb', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#'];
+
+  // The number of sharps of a K: field (flats below 0), or null if the field names no key (K:clef=...).
+  function sharpsOf(field) {
     const m = field.trim().match(/^([A-G])([#b]?)\s*(maj|ion|mix|dor|min|aeo|phr|loc|lyd|m)?[a-z]*/i);
     if (!m || !/^[A-G]/.test(field.trim())) return null;
     const sharps = FIFTHS[m[1]] + (m[2] === '#' ? 7 : m[2] === 'b' ? -7 : 0) + MODES[(m[3] || 'maj').toLowerCase()];
-    return sharps in TONIC ? TONIC[sharps] : null;
+    return sharps in TONIC ? sharps : null;
+  }
+
+  // The note that 1 stands for: as steps above C, and by name.
+  const tonic = (field) => { const n = sharpsOf(field); return n === null ? null : TONIC[n]; };
+  const one = (field) => { const n = sharpsOf(field); return n === null ? null : ONE[n + 7]; };
+
+  // The key that a part's first line of music sets before its first note or rest, or null.
+  function ownKey(music) {
+    const before = music.match(/^(?:\s|\[[A-Za-z]:[^\]]*\]|"[^"]*"|![^! ]*!)*/)[0];
+    const keys = [...before.matchAll(/\[K:([^\]]*)\]/g)].map((m) => one(m[1])).filter(Boolean);
+    return keys.length ? keys[keys.length - 1] : null;
   }
 
   // The octave dots of every note in a line of music: +1 for a dot above, -1 for a dot below.
@@ -93,6 +108,12 @@
         const up = id in octaves ? octaves[id] : v.lowered;
         let add = ' jianpu=1';
         if (up) { add += ` score=${scoreShift(up)}`; notes.push(`${v.name} (${id}): printed ${Math.abs(up)} octave(s) ${up > 0 ? 'higher' : 'lower'} than it stands in the ABC file; the sound does not change`); }
+        if (v.own && v.own !== tune.one) {
+          const named = /\b(name|nm)="([^"]*)"/;
+          if (named.test(out[v.line])) out[v.line] = out[v.line].replace(named, (_, a, b) => `${a}="${b} 1=${v.own}"`);
+          else add += ` name="1=${v.own}"`;
+          notes.push(`${v.name} (${id}): in a key of its own, 1=${v.own}, which is printed after its name`);
+        }
         out[v.line] = out[v.line].replace(/\s*$/, '') + add;
         const d = v.dots.map((x) => x + up);
         if (d.length > 7) {
@@ -111,7 +132,7 @@
       let line = raw;
       if (/^X:/.test(line)) {
         close();
-        tune = { top: out.length, order: [], voices: {}, body: false, now: '', begun: new Set(), key: 0, drums: [], joined: false, lowered: {}, percmap: [], keyLine: 0 };
+        tune = { top: out.length, order: [], voices: {}, body: false, now: '', begun: new Set(), key: 0, one: 'C', drums: [], joined: false, lowered: {}, percmap: [], keyLine: 0 };
         out.push(line);
         continue;
       }
@@ -140,7 +161,7 @@
       if (/^K:/.test(line)) {
         const t = tonic(line.slice(2));
         if (!tune.body) {
-          if (t !== null) tune.key = t;
+          if (t !== null) { tune.key = t; tune.one = one(line.slice(2)); }
           Object.values(tune.voices).forEach((v) => { v.key.now = tune.key; });
           tune.body = true;
           tune.keyLine = out.length;
@@ -162,7 +183,7 @@
       if (v && v.percussion) { out.push(line); continue; }
       if (v) v.dots.push(...dots(music, v.key));
       music = music.replace(/!(\/{1,3})!/g, (_, s) => `"@9,2${s}"`);
-      if (!tune.begun.has(tune.now)) { tune.begun.add(tune.now); music = 'y ' + music; }
+      if (!tune.begun.has(tune.now)) { tune.begun.add(tune.now); if (v) v.own = ownKey(music); music = 'y ' + music; }
       out.push(head.trimEnd() + (head ? ' ' : '') + music);
     }
     close();
