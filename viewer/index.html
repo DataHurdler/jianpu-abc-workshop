@@ -34,10 +34,13 @@
   #paper.drop { outline: 3px dashed #1f4e5f; }
   #paper svg { display: block; width: 100%; height: auto; overflow: visible; }
   #paper .empty { color: #5d5c58; }
+  #more { margin: 0 0 12px; }
+  #more a, footer a { color: #1f4e5f; }
+  footer { max-width: 1040px; margin: 0 auto; padding: 0 16px 24px; font-size: 13px; color: #55544f; }
   @media print {
     @page { margin: 12mm; }
     body { background: #fff; }
-    header, details, #messages { display: none; }
+    header, footer, details, #more, #messages { display: none; }
     main { max-width: none; padding: 0; }
     #paper { padding: 0; box-shadow: none; }
     /* One system never runs over two pages: a tall one is made smaller, with room for the title. */
@@ -57,6 +60,10 @@
   <button id="print" disabled>Print or save as PDF</button>
 </header>
 <main>
+  <p id="more">This page only shows and prints. To <strong>play</strong> or <strong>edit</strong> ABC, use Michael Eskin’s
+    <a href="https://michaeleskin.com/abctools/abctools.html" target="_blank" rel="noopener">ABC Transcription Tools</a>.
+    For <strong>another way to make jianpu</strong>, use Jean-François Moine’s
+    <a href="http://moinejf.free.fr/js/edit-1.xhtml" target="_blank" rel="noopener">ABC editor</a>.</p>
   <details id="source"><summary>ABC text</summary>
     <textarea id="text" spellcheck="false" aria-label="ABC text"></textarea>
   </details>
@@ -69,6 +76,11 @@
   <ul id="messages" aria-live="polite"></ul>
   <div id="paper"><p class="empty">Open an ABC file, drop one here, or paste its text under “ABC text.”</p></div>
 </main>
+<footer>
+  <p>Staff notation is drawn by <a href="https://github.com/paulrosen/abcjs" target="_blank" rel="noopener">abcjs</a>, by Paul Rosen
+  and Gregory Dyke. Number notation is drawn by <a href="https://chiselapp.com/user/moinejf/repository/abc2svg" target="_blank" rel="noopener">abc2svg</a>, by
+  Jean-François Moine, the program behind his editor.</p>
+</footer>
 <script src="lib/abcjs-basic-min.js"></script>
 <script src="lib/abc2svg-1.js"></script>
 <script src="lib/jianpu-1.js"></script>

@@ -28,6 +28,16 @@ staff and numbers. It works without a network, and the file stays on your comput
 `.claude/skills/transcribe-jianpu/example/example.abc`. Files and folders that begin with a dot can be
 hidden: on a Mac, press Command-Shift-period in the file window.
 
+It only shows and prints. For more, go to the tools it owes the most to:
+
+- **To play, edit, and export ABC:** Michael Eskin's
+  [ABC Transcription Tools](https://michaeleskin.com/abctools/abctools.html), a full ABC program in a web page. Open
+  or paste any ABC file there.
+- **For another way to make jianpu:** Jean-François Moine's
+  [ABC editor](http://moinejf.free.fr/js/edit-1.xhtml), where you can change the text and see the numbers change. Run
+  `node tools/abc2jianpu.js <file.abc> --write` first and paste the copy it makes, because some scores
+  with many parts stop with an error there as they are.
+
 ## Transcribe a score
 
 1. Clone or download this repository.
@@ -81,6 +91,16 @@ The viewer needs nothing. For the rest:
 - Python 3.8 or later, and Node. Run `npm install` once in this folder.
 - For scans: Ghostscript, and `python3 -m pip install pillow`. For the scan check also
   `python3 -m pip install numpy scipy scikit-learn`.
+
+## Credits
+
+- [abc2svg](https://chiselapp.com/user/moinejf/repository/abc2svg), by Jean-François Moine, draws the number
+  notation in the viewer. It is also the program behind his [ABC editor](http://moinejf.free.fr/js/edit-1.xhtml),
+  which showed that ABC can be printed as jianpu.
+- [ABC Transcription Tools](https://michaeleskin.com/abctools/abctools.html), by Michael Eskin, is where the
+  transcriptions behind this workshop were checked and heard. None of its code is in here.
+- [abcjs](https://github.com/paulrosen/abcjs), by Paul Rosen and Gregory Dyke, draws the staff notation in the
+  viewer and checks the ABC files.
 
 ## License
 
