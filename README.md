@@ -95,6 +95,8 @@ The viewer needs nothing. For the rest:
 
 ## Credits
 
+Claude, an AI made by Anthropic, built this workshop.
+
 - [abc2svg](https://chiselapp.com/user/moinejf/repository/abc2svg), by Jean-François Moine, draws the number
   notation in the viewer. It is also the program behind his [ABC editor](http://moinejf.free.fr/js/edit-1.xhtml),
   which showed that ABC can be printed as jianpu.
