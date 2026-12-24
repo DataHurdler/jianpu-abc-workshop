@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jianpu-abc-workshop</title>
+<meta name="description" content="Read, check, and print Chinese music in number notation (简谱, jianpu): a viewer for ABC files, and a way to transcribe scans with your own AI.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This page and its pictures come from the site/ folder of the collection the workshop was made for. The pictures are the
+     made-up example, drawn by the viewer. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file:">
+<link rel="stylesheet" href="page.css">
+<link rel="alternate" hreflang="zh-Hans" href="zh.html">
+</head>
+<body>
+<header>
+  <div class="wide top"><b>jianpu-abc-workshop</b><nav><a href="zh.html" lang="zh-Hans">中文</a><a href="https://github.com/DataHurdler/jianpu-abc-workshop">See it on GitHub</a></nav></div>
+  <div class="wide lead">
+    <h1>Read, check, and print Chinese music in number notation</h1>
+    <p>Number notation (简谱, jianpu) writes music with the digits 1 to 7. This workshop turns it into
+      <a href="https://abcnotation.com/">ABC</a>, a way to write music as plain text, and shows ABC as staff notation or as jianpu.</p>
+    <figure class="both">
+      <div class="score"><img src="pictures/numbers-1-4.svg" width="685" height="218" alt="Four bars for 笛子, 二胡, and 大胡 in number notation"></div>
+      <div class="score"><img src="pictures/staff-1-4.svg" width="748" height="303" alt="The same four bars in staff notation"></div>
+      <figcaption>The same four bars, both drawn from one ABC file. <b>1=G</b> says that 1 is the note G.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="wide">
+  <section aria-labelledby="have">
+    <h2 id="have">What do you have?</h2>
+    <div class="choice">
+      <div>
+        <h3>An ABC file</h3>
+        <p>See it as staff notation or as jianpu, and print it.</p>
+        <p class="where">Works right here, without AI. Your file stays on your computer.</p>
+        <ul>
+          <li>Open a file, or paste its text.</li>
+          <li>Switch between staff and numbers.</li>
+          <li>Move a part’s printed octave, so that it has fewer dots.</li>
+          <li>Print it, or save it as a PDF.</li>
+        </ul>
+        <p><a class="button main" href="viewer/index.html">Open the viewer</a><a class="button" href="viewer/index.html#example">Try an example</a></p>
+      </div>
+      <div>
+        <h3>A scan or a PDF of jianpu</h3>
+        <p>An AI reads the page and types it. You decide the doubtful places.</p>
+        <p class="where">Not on this website: it runs on your computer, with your own AI.</p>
+        <ol>
+          <li>Download the workshop from GitHub.</li>
+          <li>Put your scan into its <code>scans</code> folder.</li>
+          <li>Open the workshop in <a href="https://claude.com/claude-code">Claude Code</a> and say which pages you want. Other AIs have not been
+            tried. One may work if it can look at pictures, edit files, and run programs.</li>
+          <li>Answer its questions, and compare the result with the page.</li>
+        </ol>
+        <p><a class="button" href="https://github.com/DataHurdler/jianpu-abc-workshop#transcribe-a-score">Get the workshop on GitHub</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">From a page to a score</h2>
+    <ol class="steps">
+      <li>
+        <div><h3>The page</h3><p>笛子 and 二胡 play the same tune here, but the ringed 5 has no dot above it. A dot means an octave higher.</p></div>
+        <div class="show"><div class="score"><img class="half" src="pictures/numbers-5-8.svg" width="457" height="212" alt="Four bars in number notation. The first 5 in the 笛子 part, which has no dot, is ringed."></div></div>
+      </li>
+      <li>
+        <div><h3>What the AI types</h3><p>It types what is printed, and marks what looks doubtful.</p></div>
+        <div class="show"><pre>dizi: ( 2'_ 3'_ ) <mark>{??:no dot; 二胡 has a high 5} 5_</mark> 6'_ | 5' - | …
+erhu: ( 2'_ 3'_ ) 5'_ 6'_ | 5' - | …
+dahu: 2 5 | 1+5 - | …</pre></div>
+      </li>
+      <li>
+        <div><h3>What it asks you</h3><p>Every doubtful place becomes a question, with a suggestion.</p></div>
+        <div class="show"><p class="ask">Bar 5, 笛子: 5 is printed without a dot. 二胡 has a high 5. Suggestion: add the dot, as in 二胡.</p><p>You answer: yes, add it.</p></div>
+      </li>
+      <li>
+        <div><h3>The score</h3><p>A program writes the ABC file. The added dot goes into a list of corrections for your readers.</p></div>
+        <div class="show"><div class="score"><img src="pictures/staff-5-8.svg" width="748" height="247" alt="The four bars in staff notation, with the 笛子 and the 二胡 now the same"></div></div>
+      </li>
+    </ol>
+    <p class="note">This piece is made up. The drawing in step 1 stands in for a scan.</p>
+  </section>
+
+  <section aria-labelledby="trust">
+    <h2 id="trust">How far to trust it</h2>
+    <p>Reading the page is the weak point. In one collection of 78 scores, a program later found nine wrong octave dots in music that
+      had already been read and checked once. The programs here check that every bar adds up and show where parts disagree.
+      Only a person who compares the score with the page can say that it is right.</p>
+    <p>Before you publish a transcription, ask who holds the rights to the music and the arrangement.</p>
+  </section>
+
+  <section aria-labelledby="more">
+    <h2 id="more">For more than this</h2>
+    <div class="two">
+      <div>
+        <h3>Play and edit ABC</h3>
+        <p>Michael Eskin’s <a href="https://michaeleskin.com/abctools/abctools.html">ABC Transcription Tools</a> is a full ABC program in a
+          web page. It plays, edits, and exports.</p>
+      </div>
+      <div>
+        <h3>Another way to make jianpu</h3>
+        <p>In Jean-François Moine’s <a href="http://moinejf.free.fr/js/edit-1.xhtml">ABC editor</a> you change the text and see the
+          numbers change.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wide">
+    <p>Claude, an AI made by Anthropic, built this page and the workshop.</p>
+    <p>Read more: <a href="https://github.com/DataHurdler/jianpu-abc-workshop/blob/main/docs/jianpu-text-format.md">how to type number notation</a>,
+      and <a href="https://github.com/DataHurdler/jianpu-abc-workshop/blob/main/docs/jianpu-to-abc.md">what the signs mean and how they become ABC</a>.</p>
+    <p>Staff notation is drawn by <a href="https://github.com/paulrosen/abcjs">abcjs</a>, by Paul Rosen and Gregory Dyke, and number notation by
+      <a href="https://chiselapp.com/user/moinejf/repository/abc2svg">abc2svg</a>, by Jean-François Moine. The workshop is under the
+      <a href="https://github.com/DataHurdler/jianpu-abc-workshop/blob/main/LICENSE">MIT license</a>; the two libraries keep their own.</p>
+  </div>
+</footer>
+</body>
+</html>

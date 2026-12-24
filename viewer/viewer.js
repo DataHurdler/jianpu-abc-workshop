@@ -159,6 +159,13 @@
     draw();
   }
 
+  // viewer/index.html#example opens the example at once, in number notation.
+  function example() {
+    state.view = 'numbers';
+    $('text').value = window.EXAMPLE;
+    take(window.EXAMPLE);
+  }
+
   async function open(file) {
     if (!file) return;
     const text = await file.text();
@@ -171,8 +178,10 @@
   $('staff').onclick = () => { state.view = 'staff'; draw(); };
   $('numbers').onclick = () => { state.view = 'numbers'; draw(); };
   $('print').onclick = () => window.print();
+  $('example').onclick = example;
   $('text').oninput = () => { clearTimeout(take.timer); take.timer = setTimeout(() => take($('text').value), 600); };
   document.addEventListener('dragover', (e) => { e.preventDefault(); $('paper').classList.add('drop'); });
   document.addEventListener('dragleave', () => $('paper').classList.remove('drop'));
   document.addEventListener('drop', (e) => { e.preventDefault(); $('paper').classList.remove('drop'); open(e.dataTransfer.files[0]); });
+  if (location.hash === '#example') example();
 })();

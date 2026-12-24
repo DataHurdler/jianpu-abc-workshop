@@ -70,6 +70,7 @@ To see it work on the example:
 
 | Path | Holds |
 |---|---|
+| `index.html`, `zh.html`, `page.css`, `pictures/` | the landing page, in English and Chinese |
 | `viewer/` | the page that shows ABC as staff or number notation |
 | `docs/jianpu-text-format.md` | how to type number notation |
 | `docs/jianpu-to-abc.md` | what the signs mean, how they become ABC, and what goes wrong when reading scans |
