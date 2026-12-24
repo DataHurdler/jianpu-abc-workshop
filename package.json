@@ -1,0 +1,11 @@
+{
+  "name": "chinese-music-to-abc",
+  "private": true,
+  "description": "Checks for the ABC files in this repository. The transcription tools themselves are in Python.",
+  "scripts": {
+    "check": "node tools/check_abc.js"
+  },
+  "devDependencies": {
+    "abcjs": "6.7.3"
+  }
+}

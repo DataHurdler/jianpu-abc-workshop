@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ABC as staff or number notation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing is loaded from or sent to the network, and scripts inside an ABC file cannot run. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; font-src data:; img-src data:">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: #1d1d1b; background: #ececea; }
+  header { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+    padding: 10px 16px; background: #fff; border-bottom: 1px solid #c9c8c4; }
+  button, select, label.file { font: inherit; padding: 5px 12px; border: 1px solid #8d8c87; border-radius: 5px; background: #fff; color: inherit; cursor: pointer; }
+  button:hover, select:hover, label.file:hover { background: #f3f2ef; }
+  button[aria-pressed="true"] { background: #1f4e5f; border-color: #1f4e5f; color: #fff; }
+  button:disabled { opacity: .45; cursor: default; }
+  :focus-visible, input:focus-visible + label.file { outline: 3px solid #d98a1f; outline-offset: 1px; }
+  .pair { display: flex; }
+  .pair button:first-child { border-radius: 5px 0 0 5px; border-right-width: 0; }
+  .pair button:last-child { border-radius: 0 5px 5px 0; }
+  input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  #tune { max-width: 22em; }
+  main { max-width: 1040px; margin: 0 auto; padding: 16px; }
+  details { margin-bottom: 12px; padding: 8px 12px; background: #fff; border: 1px solid #d6d5d1; border-radius: 5px; }
+  summary { cursor: pointer; }
+  textarea { box-sizing: border-box; width: 100%; height: 16em; margin-top: 8px; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+  #octaves { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; }
+  #octaves select { padding: 2px 4px; }
+  #messages { margin: 0 0 12px; padding: 0; list-style: none; }
+  #messages li { padding: 5px 12px; margin-bottom: 4px; background: #fff; border-left: 4px solid #8d8c87; }
+  #messages li.error { border-color: #b3261e; }
+  #paper { min-height: 8em; padding: 24px 40px; background: #fff; box-shadow: 0 1px 4px #0003; }
+  #paper.drop { outline: 3px dashed #1f4e5f; }
+  #paper svg { display: block; width: 100%; height: auto; overflow: visible; }
+  #paper .empty { color: #5d5c58; }
+  @media print {
+    @page { margin: 12mm; }
+    body { background: #fff; }
+    header, details, #messages { display: none; }
+    main { max-width: none; padding: 0; }
+    #paper { padding: 0; box-shadow: none; }
+    /* One system never runs over two pages: a tall one is made smaller, with room for the title. */
+    #paper svg { break-inside: avoid; }
+    #paper svg { max-height: 215mm; }
+  }
+  @media print and (orientation: landscape) { #paper svg { max-height: 160mm; } }
+</style>
+</head>
+<body>
+<header>
+  <span><input type="file" id="file" accept=".abc,.txt,text/plain"><label class="file" for="file">Open an ABC file…</label></span>
+  <select id="tune" aria-label="Tune" hidden></select>
+  <span class="pair" role="group" aria-label="Notation">
+    <button id="staff" aria-pressed="true">Staff 五线谱</button><button id="numbers" aria-pressed="false">Numbers 简谱</button>
+  </span>
+  <button id="print" disabled>Print or save as PDF</button>
+</header>
+<main>
+  <details id="source"><summary>ABC text</summary>
+    <textarea id="text" spellcheck="false" aria-label="ABC text"></textarea>
+  </details>
+  <details id="octavebox" hidden><summary>Octave of the printed digits</summary>
+    <div id="octaves"></div>
+  </details>
+  <details id="notebox" hidden><summary>Notes in the file</summary>
+    <div id="notes"></div>
+  </details>
+  <ul id="messages" aria-live="polite"></ul>
+  <div id="paper"><p class="empty">Open an ABC file, drop one here, or paste its text under “ABC text.”</p></div>
+</main>
+<script src="lib/abcjs-basic-min.js"></script>
+<script src="lib/abc2svg-1.js"></script>
+<script src="lib/jianpu-1.js"></script>
+<script src="lib/perc-1.js"></script>
+<script src="lib/MIDI-1.js"></script>
+<script src="lib/page-1.js"></script>
+<script src="../tools/abc2jianpu.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

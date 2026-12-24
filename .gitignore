@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+.DS_Store
+
+# scans are large; working files are not worth keeping
+scans/*
+!scans/README.md
+tmp/
